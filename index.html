@@ -15,6 +15,15 @@
 <body>
     <header class="navbar" id="navbar">
         <div class="container">
+            <div class="account-summary" id="account-summary" hidden aria-live="polite">
+                <span class="account-avatar" id="account-avatar"></span>
+                <span class="account-details">
+                    <strong id="account-name"></strong>
+                    <small id="account-title"></small>
+                </span>
+                <button class="account-signout" id="account-signout" type="button">Sign out</button>
+                <small class="account-feedback" id="account-feedback" hidden></small>
+            </div>
             <!-- Logo Section -->
             <a href="#" class="logo">
                 <span class="logo-icon">🌿</span>
@@ -28,18 +37,19 @@
                 <a href="#impact" class="nav-link">Our Impact</a>
                 <a href="#supporters" class="nav-link">Supporters</a>
                 <a href="#about" class="nav-link">About Us</a>
+                <a href="#admin-panel" class="nav-link admin-only" id="admin-nav-link" hidden>Admin Panel</a>
             </nav>
 
             <!-- Call to Action Button -->
             <div class="nav-actions">
-                <a href="#donate" class="btn btn-donate">
+                <button type="button" class="btn btn-donate contribution-trigger">
                     <span>Donate Now</span>
                     <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                         stroke-linecap="round" stroke-linejoin="round">
                         <line x1="5" y1="12" x2="19" y2="12"></line>
                         <polyline points="12 5 19 12 12 19"></polyline>
                     </svg>
-                </a>
+                </button>
             </div>
 
             <!-- Mobile Menu Toggle Button -->
@@ -69,7 +79,7 @@
             <p>Every contribution makes a ripple. Join ecoDonate today and help us preserve our beautiful Earth for
                 generations to come.</p>
             <div class="hero-actions">
-                <a href="#donate" class="btn btn-donate btn-large">Start Contributing</a>
+                <button type="button" class="btn btn-donate btn-large contribution-trigger">Start Contributing</button>
                 <a href="#learn-more" class="btn btn-outline btn-large">Learn More</a>
             </div>
         </div>
@@ -193,6 +203,51 @@
             <p class="supporters-disclaimer">Supporter names and donations shown are sample website content.</p>
         </div>
     </section>
+
+    <section class="admin-panel" id="admin-panel" hidden>
+        <div class="admin-panel-container">
+            <div class="admin-panel-heading">
+                <span class="badge">Administrator</span>
+                <h2>User <span class="gradient-text">Management</span></h2>
+                <p>Review registered accounts and assign or reset their titles.</p>
+            </div>
+            <div class="admin-panel-toolbar">
+                <p id="admin-message" role="status" aria-live="polite"></p>
+                <button class="btn btn-outline" id="refresh-users" type="button">Refresh users</button>
+            </div>
+            <div class="admin-table-wrap">
+                <table class="admin-users-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Username</th>
+                            <th scope="col">Role</th>
+                            <th scope="col">Title</th>
+                            <th scope="col">Registered</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-users-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <dialog class="login-dialog" id="login-dialog" aria-labelledby="login-title">
+        <form class="login-card" id="login-form">
+            <button class="login-close" id="login-close" type="button" aria-label="Close sign in">×</button>
+            <span class="badge" id="login-badge">Your greener future starts here</span>
+            <h2 id="login-title">Sign in to ecoDonate</h2>
+            <p class="login-description" id="login-description">Sign in or create a supporter account to continue.</p>
+            <label for="login-name">Username</label>
+            <input id="login-name" name="username" autocomplete="username" required maxlength="40">
+            <label for="login-password">Password</label>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" required minlength="8">
+            <p class="login-message" id="login-message" role="status"></p>
+            <button class="btn btn-donate login-submit" type="submit">Continue</button>
+            <button class="login-mode-toggle" id="login-mode-toggle" type="button">Create an account</button>
+            <small class="demo-notice">Free browser-only demo: users and titles stay in this browser. This is not secure authentication. Admin login: username <strong>ADMINBEST</strong>, password <strong>ADMINBEST</strong>.</small>
+        </form>
+    </dialog>
 
     <script src="js/main.js"></script>
 </body>
